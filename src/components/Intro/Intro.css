@@ -1,0 +1,104 @@
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-warm-white);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.intro-overlay--exit {
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+}
+
+.intro-container {
+  text-align: center;
+  max-width: 800px;
+}
+
+.intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: introLetterReveal 500ms var(--ease-out) forwards;
+  will-change: opacity, transform;
+}
+
+.intro-letter--space {
+  width: 0.5em;
+}
+
+@keyframes introLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-wood);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introTaglineFade 800ms var(--ease-out) 1400ms forwards;
+}
+
+@keyframes introTaglineFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-skip-btn {
+  position: absolute;
+  bottom: var(--space-8);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+  background-color: transparent;
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.intro-skip-btn:hover {
+  color: var(--color-forest);
+  border-color: var(--color-forest);
+  background-color: var(--color-ivory);
+}

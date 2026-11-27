@@ -1,0 +1,4 @@
+/* Wardrobe Page Styles — reuses shared service-detail classes from Kitchen.css, with unique overrides if needed */
+.wardrobe-page {
+  background-color: var(--color-warm-white);
+}
